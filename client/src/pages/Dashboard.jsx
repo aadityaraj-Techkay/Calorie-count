@@ -20,7 +20,7 @@ const Dashboard = () => {
 
     const fetchLogs = async () => {
         try {
-            const { data } = await api.get(`/food/logs?date=${date}`);
+            const { data } = await api.get(`food/logs?date=${date}`);
             setLogs(data);
         } catch (err) {
             console.error(err);

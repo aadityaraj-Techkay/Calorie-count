@@ -8,7 +8,7 @@ const WaterTracker = ({ date }) => {
 
     const fetchWater = async () => {
         try {
-            const { data } = await api.get(`/water/daily?date=${date}`);
+            const { data } = await api.get(`water/daily?date=${date}`);
             setAmount(data.amount || 0);
         } catch (err) {
             console.error(err);
@@ -21,7 +21,7 @@ const WaterTracker = ({ date }) => {
 
     const addWater = async (ml) => {
         try {
-            await api.post('/water/log', { amount: ml, date });
+            await api.post('water/log', { amount: ml, date });
             setAmount(prev => prev + ml);
         } catch (err) {
             console.error(err);

@@ -9,7 +9,7 @@ const WeightTracker = ({ date }) => {
 
     const fetchHistory = async () => {
         try {
-            const { data } = await api.get('/weight/history');
+            const { data } = await api.get('weight/history');
             setHistory(data.map(d => ({ ...d, date: d.date.split('-').slice(1).join('/') })));
         } catch (err) {
             console.error(err);
@@ -23,7 +23,7 @@ const WeightTracker = ({ date }) => {
     const handleLog = async (e) => {
         e.preventDefault();
         try {
-            await api.post('/weight/log', { weight: parseFloat(weight), date });
+            await api.post('weight/log', { weight: parseFloat(weight), date });
             setWeight('');
             fetchHistory();
         } catch (err) {

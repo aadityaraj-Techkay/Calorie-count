@@ -16,7 +16,7 @@ const FoodSearch = ({ onFoodLogged, selectedDate }) => {
         if (!query) return;
         setLoading(true);
         try {
-            const { data } = await api.get(`/food/search?q=${query}`);
+            const { data } = await api.get(`food/search?q=${query}`);
             setResults(data);
             setSelectedFood(null);
         } catch (err) {
@@ -27,7 +27,7 @@ const FoodSearch = ({ onFoodLogged, selectedDate }) => {
 
     const handleLog = async () => {
         try {
-            await api.post('/food/log', {
+            await api.post('food/log', {
                 fdcId: selectedFood.fdcId,
                 grams,
                 date: selectedDate,

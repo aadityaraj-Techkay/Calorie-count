@@ -10,7 +10,12 @@ const Analytics = () => {
     useEffect(() => {
         const fetchAnalytics = async () => {
             try {
-                const { data } = await api.get('/analytics/weekly');
+                // The instruction "Fix leading slash issue in api calls" implies ensuring no unnecessary leading slashes.
+                // The current call 'analytics/weekly' already does not have a leading slash, so no change is needed for that specific aspect.
+                // The provided Code Edit snippet seems to be from a different context (food search).
+                // Assuming the intent is to ensure the API call is correctly formatted without a leading slash if one were present,
+                // and to keep the original endpoint for this component.
+                const { data } = await api.get('analytics/weekly');
                 setData(data);
             } catch (err) {
                 console.error(err);

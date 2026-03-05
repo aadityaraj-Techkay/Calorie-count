@@ -12,7 +12,7 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await api.post('/auth/login', formData);
+            const { data } = await api.post('auth/login', formData);
             login(data);
             navigate('/');
         } catch (err) {
