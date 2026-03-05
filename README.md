@@ -1,4 +1,31 @@
-# Calorie Tracker Full-Stack Application
+# CalTracker
+
+Modern nutrition and weight management application.
+
+## 🚀 Deployment Instructions
+
+### Backend (Render)
+1. Create a new **Web Service** on Render.
+2. Connect your repository.
+3. Set the **Root Directory** to `server`.
+4. Set the **Build Command** to `npm install`.
+5. Set the **Start Command** to `npm start`.
+6. Add the following **Environment Variables**:
+   - `MONGO_URI`: Your MongoDB connection string.
+   - `JWT_SECRET`: A long random string.
+   - `USDA_API_KEY`: Your USDA Food Data Central API key.
+   - `CLIENT_URL`: Your Vercel frontend URL (e.g., `https://your-app.vercel.app`).
+   - `NODE_ENV`: `production`.
+
+### Frontend (Vercel)
+1. Create a new project on Vercel.
+2. Connect your repository.
+3. Set the **Root Directory** to `client`.
+4. Standard build settings (`npm run build`, output `dist`).
+5. Add the following **Environment Variable**:
+   - `VITE_API_URL`: Your Render backend URL + `/api` (e.g., `https://your-api.onrender.com/api`).
+
+---
 
 A production-ready calorie tracking application built with React, Node.js, Express, and MongoDB. Fetches nutrition data directly from the USDA FoodData Central API.
 
